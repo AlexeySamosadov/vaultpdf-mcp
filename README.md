@@ -5,6 +5,8 @@
 Part of the [VaultPDF](https://alexeysamosadov.github.io/vaultpdf/) family of privacy-first tools. Built early for the fast-growing, still-uncrowded MCP / agent-app ecosystem.
 
 ## Tools
+
+**Free (no license needed):**
 | tool | what it does |
 |---|---|
 | `pdf_info` | page count + per-page dimensions of a PDF |
@@ -12,7 +14,34 @@ Part of the [VaultPDF](https://alexeysamosadov.github.io/vaultpdf/) family of pr
 | `pdf_split` | extract pages (e.g. `1-3,5,8`) into a new PDF |
 | `images_to_pdf` | combine JPG/PNG images into a PDF, one per page |
 
+**Pro (one-time license — see below):**
+| tool | what it does |
+|---|---|
+| `pdf_watermark` | stamp a diagonal text watermark on every page |
+| `pdf_rotate` | rotate all or selected pages by 90/180/270° |
+| `pdf_delete_pages` | remove selected pages (e.g. `2,5-7`) |
+
 All operations run locally via `pdf-lib`. Nothing leaves the machine.
+
+## Pro license — one-time, crypto, no subscription
+The free tools work forever. To unlock the Pro tools:
+
+1. Send **9 USDC on Base** to `0xe339997037C7e1C81829fA3e110d3e82B4bDd48E`
+2. [Open an issue](https://github.com/AlexeySamosadov/vaultpdf-mcp/issues/new) with your **tx hash** and **email**.
+3. A bot verifies the payment on-chain and replies with your **license key** (usually within minutes).
+4. Set it once and restart:
+   ```json
+   {
+     "mcpServers": {
+       "vaultpdf": {
+         "command": "npx",
+         "args": ["github:AlexeySamosadov/vaultpdf-mcp"],
+         "env": { "VAULTPDF_LICENSE": "<your-key>" }
+       }
+     }
+   }
+   ```
+The key is an offline ECDSA-signed token — it's verified locally, never phoned home. No account, no tracking.
 
 ## Run
 ```bash
